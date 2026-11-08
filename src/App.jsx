@@ -55,7 +55,7 @@ function App() {
           position="top-center"
           autoClose={1500}
           theme="dark"
-          style={{fontSize:14}}
+          style={{fontSize:16}}
         />
 
       </BrowserRouter>

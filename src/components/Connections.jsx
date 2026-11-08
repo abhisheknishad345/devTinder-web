@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { addConnection } from "../utils/connectionSlice";
 import { Link } from "react-router-dom";
+import ProfileAvatar from "./ProfileAvtar";
 import api from "../utils/axios";
 const Connections = () => {
   const connection = useSelector((store) => store.connection);
@@ -20,7 +21,7 @@ const Connections = () => {
       dispatch(addConnection(res?.data?.data));
     } catch (err) {
       console.error(err);
-    }finally{
+    } finally {
       setLoading(false)
     }
   };
@@ -31,12 +32,12 @@ const Connections = () => {
 
 
   if (loading) {
-    return(
+    return (
       <h2 className="text-center font-semibold text-xl mt-5">
         Connection is Loading...
       </h2>
     )
-    
+
   }
 
   if (!connection || connection.length === 0) {
@@ -96,20 +97,10 @@ const Connections = () => {
 
               {/* Profile Image */}
               <div className="shrink-0">
-                <img
-                  className="
-                    w-24
-                    h-24
-                    sm:w-28
-                    sm:h-28
-                    rounded-full
-                    border-2
-                    border-green-500
-                    object-cover
-                    flex
-                  "
-                  src={profileurl}
-                  alt="Profile"
+                
+                <ProfileAvatar
+                  profileurl={profileurl}
+                  className=""
                 />
               </div>
 
@@ -138,11 +129,11 @@ const Connections = () => {
                 ">
                   {about}
                 </p>
-                
+
               </div>
               <Link to={"/chat/" + _id}>
-               <button className="cursor-pointer p-3 rounded-xl bg-yellow-500 text-black mt-2 text-[18px] font-bold m-5"> Chat </button>
-                </Link>
+                <button className="cursor-pointer p-3 rounded-xl bg-yellow-500 text-black mt-2 text-[18px] font-bold m-5"> Chat </button>
+              </Link>
             </div>
           );
         })}

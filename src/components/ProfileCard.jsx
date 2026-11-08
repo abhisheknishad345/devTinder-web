@@ -1,3 +1,5 @@
+import {CircleUserRound} from "lucide-react"
+import ProfileAvatar from "./ProfileAvtar";
 
 
 const ProfileCard = ({ newUser }) => {
@@ -27,21 +29,7 @@ const ProfileCard = ({ newUser }) => {
       "
     >
       <div className="flex justify-center pt-6 px-4">
-        <img
-          className="
-            w-28
-            h-28
-            sm:w-36
-            sm:h-36
-            object-cover
-            border-4
-            border-green-500
-            rounded-full
-            shadow-lg
-          "
-          src={profileurl || null}
-          alt="profile"
-        />
+        <ProfileAvatar profileurl={profileurl} />
       </div>
 
       <div className="card-body px-5 sm:px-6 pb-6">

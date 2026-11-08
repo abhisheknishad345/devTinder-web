@@ -2,6 +2,8 @@
 import api from "../utils/axios";
 import { useDispatch } from "react-redux";
 import { removeFeed } from "../utils/feedSlice";
+import ProfileAvatar from "./ProfileAvtar";
+import { useState, useEffect } from "react";
 
 const UserCard = ({ newUser }) => {
   const {
@@ -15,7 +17,14 @@ const UserCard = ({ newUser }) => {
     skills,
   } = newUser;
 
+  // console.log(newUser.profileurl);
+
   const dispatch = useDispatch();
+  const [imageError, setImageError] = useState(false);
+
+useEffect(() => {
+  setImageError(false);
+}, [profileurl]);
 
   const handleFeed = async (status, userId) => {
     try {
@@ -48,25 +57,11 @@ const UserCard = ({ newUser }) => {
       "
     >
       <div className="flex justify-center pt-6 px-4">
-        <img
-          className="
-            w-28
-            h-28
-            sm:w-36
-            sm:h-36
-            object-cover
-            border-3
-            border-green-500
-            rounded-full
-            shadow-lg
-          "
-          src={profileurl || null}
-          alt="profile"
-        />
+        <ProfileAvatar profileurl={profileurl} />
       </div>
 
       <div className="card-body px-5 sm:px-6 pb-6">
-        
+
         <h2
           className="
             text-2xl

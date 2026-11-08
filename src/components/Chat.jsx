@@ -11,7 +11,7 @@ const Chat = () => {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
   const navigate = useNavigate();
-  
+
   const { targetUserId } = useParams();
   const user = useSelector((store) => store.user);
   const userId = user?._id;
@@ -23,25 +23,39 @@ const Chat = () => {
   const fetchMessage = async () => {
 
     try {
-      
-    
-    let chat = await api.get("/chat/" + targetUserId,
-      { withCredentials: true })
 
-    // console.log(chat.data.messages);
 
-    const chatMessages = chat?.data?.messages.map((mesg) => {
-      const { senderId, text } = mesg;
-      return {
-        Fname: senderId?.Fname,
-        Lname: senderId?.Lname,
-        text,
-      };
-    });
-    setMessages(chatMessages);
-   } catch (err) {
-    console.log(err);
-      
+      let chat = await api.get("/chat/" + targetUserId,
+        { withCredentials: true })
+
+      // console.log(chat.data.messages);
+
+      const chatMessages = (chat?.data?.messages || [] ).map((mesg) => {
+        // const { senderId, text } = mesg;
+        // return {
+        //   Fname: senderId?.Fname,
+        //   Lname: senderId?.Lname,
+        //   text,
+        // };
+        const sender = mesg.senderId;
+
+    return {
+        senderId: sender?._id?.toString() || null,
+        Fname: sender?.Fname || "Unknown User",
+        Lname: sender?.Lname || "",
+        text: mesg.text || "",
+    };
+      });
+      setMessages(chatMessages);
+    } catch (err) {
+      const message =
+        err.response?.data?.message || "Unable to access this chat";
+
+      toast.error(message);
+
+      setTimeout(() => {
+        navigate("/connections", { replace: true });
+      }, 1500);
     }
   }
 
@@ -79,12 +93,11 @@ const Chat = () => {
     });
 
     socket.on("chatError", ({ message }) => {
-      // console.error("Chat Error:",message);
-      toast.error(message);
+      toast.error(message || "You are not authorized to access this chat!");
 
-  setTimeout(() => {
-    navigate("/connections");
-  }, 1500);
+      setTimeout(() => {
+        navigate("/connections", { replace: true });
+      }, 1500);
     });
 
     return () => {
@@ -97,8 +110,8 @@ const Chat = () => {
 
     if (socketRef.current) {
       socketRef.current.emit("sendMessage", {
-        Fname: user.Fname,
-        Lname: user.Lname,
+        Fname: user?.Fname,
+        Lname: user?.Lname,
         userId,
         targetUserId,
         text: newMessage,
@@ -133,7 +146,7 @@ const Chat = () => {
         {/* Messages Container */}
         <div className="flex-1 overflow-y-auto p-4 space-y-2 bg-base-200">
           {messages.map((msg, index) => {
-            const isMe = user.Fname === msg.Fname;
+            const isMe = user?.Fname === msg?.Fname;
 
             return (
               <div
@@ -188,7 +201,7 @@ const Chat = () => {
             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
           />
 
-          <button onClick={sendMessage} className="btn bg-green-500 text-black px-4 text-[16px]">
+          <button onClick={sendMessage} className="btn bg-green-500 text-black font-semibold px-4 text-[16px]">
             SEND
           </button>
         </div>

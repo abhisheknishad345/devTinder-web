@@ -4,6 +4,7 @@ import api from "../utils/axios";
 import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { addRequest, removeRequest } from "../utils/requestSlice";
+import ProfileAvatar from "./ProfileAvtar";
 
 const Requestpage = () => {
     const dispatch = useDispatch();
@@ -106,20 +107,7 @@ const Requestpage = () => {
 
                             {/* Profile Image */}
                             <div className="shrink-0">
-                                <img
-                                    className="
-                    w-24
-                    h-24
-                    sm:w-28
-                    sm:h-28
-                    rounded-full
-                    border-2
-                    border-white
-                    object-cover
-                  "
-                                    src={profileurl}
-                                    alt="Profile"
-                                />
+                                 <ProfileAvatar profileurl={profileurl} />
                             </div>
 
                             {/* User Info */}
