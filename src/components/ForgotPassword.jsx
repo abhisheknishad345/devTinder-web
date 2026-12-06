@@ -21,7 +21,7 @@ const ForgotPassword = () => {
       setLoading(true);
 
       const res = await api.post("/forgot-password", {
-        state:{ emailId: emailId.trim()}
+        emailId: emailId.trim()
       });
 
       toast.success(

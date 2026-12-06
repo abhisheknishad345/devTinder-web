@@ -2,13 +2,19 @@
 import { useEffect, useState } from "react";
 import api from "../utils/axios";
 
+
 const ServerWakeUp = ({ children }) => {
     const [status, setStatus] = useState("waking");
     const [attempt, setAttempt] = useState(0);
-
+    
+    let isServerReady = false;
     const MAX_ATTEMPTS = 5;
 
     const checkServer = async () => {
+        if (isServerReady) {
+        setStatus("ready");
+        return;
+    }
         try {
             setStatus("waking");
 
@@ -16,6 +22,7 @@ const ServerWakeUp = ({ children }) => {
                 timeout: 60000,
             });
 
+            isServerReady = true;
             setStatus("ready");
         } catch (error) {
             console.log("Server wake-up failed:", error);
@@ -28,9 +35,14 @@ const ServerWakeUp = ({ children }) => {
         }
     };
 
-    useEffect(() => {
-        checkServer();
-    }, [attempt]);
+   useEffect(() => {
+    console.log("ServerWakeUp mounted");
+    checkServer();
+
+    return () => {
+        console.log("ServerWakeUp unmounted");
+    };
+}, [attempt]);
 
     if (status === "waking") {
         return (
@@ -41,7 +53,7 @@ const ServerWakeUp = ({ children }) => {
                     DevTinder
                 </h1>
 
-                <p className="text-gray-500 mt-2 font-medium">
+                <p className="text-green-400 mt-2 font-medium">
                     Server is waking up...
                 </p>
 
@@ -60,7 +72,7 @@ const ServerWakeUp = ({ children }) => {
                 </h1>
 
                 <p className="text-red-500 text-lg mt-4">
-                    Unable to connect to the server.
+                    Unable to connect to the server
                 </p>
 
                 <button
@@ -69,7 +81,7 @@ const ServerWakeUp = ({ children }) => {
                     setAttempt(0);
                     setStatus("waking");
                     }}
-                    className="mt-5 border-2  text-lg p-2 rounded-2xl font-semibold cursor-pointer"
+                    className="mt-5 border-2 border-white text-lg p-2 text-white bg-gray-800 rounded-2xl font-semibold cursor-pointer"
                 >
                     Refresh
                 </button>
