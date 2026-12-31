@@ -5,7 +5,7 @@ import { CircleUserRound } from "lucide-react";
 const ProfileAvatar = ({ profileurl, className = "" }) => {
   const [imageError, setImageError] = useState(false);
 
-  console.log("Profile URL:", profileurl);
+  // console.log("Profile URL:", profileurl);
 
 
   useEffect(() => {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import api from "../utils/axios";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import { CircleCheck } from "lucide-react";
 
 const ResetPassword = () => {
   const location = useLocation();
@@ -17,6 +18,7 @@ const ResetPassword = () => {
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [complete, setComplete] = useState(false)
 
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
@@ -107,12 +109,17 @@ const ResetPassword = () => {
         newPassword,
       });
 
+      setComplete(true)
+
       // Password reset successful
-      navigate("/auth", {
-        state: {
-          message: "Password reset successfully. Please login.",
-        },
-      });
+      setTimeout(() => {
+        navigate("/auth", {
+          state: {
+            message: "Password reset successfully. Please login",
+          }
+        });
+      }, 3000);
+
     } catch (err) {
       const message =
         err.response?.data?.message ||
@@ -169,6 +176,36 @@ const ResetPassword = () => {
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-[#070b11] px-4 py-6">
+      {complete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md px-4">
+
+          <div className="w-full max-w-sm bg-[#0e1622] border border-green-500/30 rounded-2xl p-8 text-center shadow-2xl animate-in zoom-in-95 duration-300">
+
+            <div className="flex justify-center mb-5">
+              <div className="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center">
+                <CircleCheck
+                  size={42}
+                  className="text-green-400"
+                  strokeWidth={1.5}
+                />
+              </div>
+            </div>
+
+            <h2 className="text-xl font-bold text-white mb-2">
+              Password Reset Successfully!
+            </h2>
+
+            <p className="text-md text-gray-200">
+              You can now login with this password
+            </p>
+
+            <p className="text-md text-green-400 mt-4">
+              Redirecting you to login page...
+            </p>
+
+          </div>
+        </div>
+      )}
 
       <div className="w-full max-w-[420px] bg-[#0e1622] rounded-xl border border-[#1e293b] p-5 sm:p-7 shadow-xl">
 
@@ -180,8 +217,8 @@ const ResetPassword = () => {
               Reset Password
             </h2>
 
-            <p className="mt-1 text-xs sm:text-sm text-gray-400">
-              Enter the OTP and create your new password.
+            <p className="mt-1 text-sm sm:text-sm text-gray-400">
+              Enter the OTP and create your new password
             </p>
           </div>
 
@@ -206,16 +243,15 @@ const ResetPassword = () => {
                 clearError("emailId");
               }}
               placeholder="xyz@gmail.com"
-              className={`w-full h-10 sm:h-11 px-3.5 rounded-lg bg-[#070b11] border ${
-                errors.emailId
+              className={`w-full h-10 sm:h-11 px-3.5 rounded-lg bg-[#070b11] border ${errors.emailId
                   ? "border-red-500"
                   : "border-[#273140]"
-              } text-white placeholder:text-gray-600 outline-none focus:border-blue-500 transition text-sm`}
+                } text-white placeholder:text-gray-600 outline-none focus:border-blue-500 transition text-sm`}
               required
             />
 
             {errors.emailId && (
-              <p className="mt-1 text-xs text-red-400">
+              <p className="mt-1 text-sm text-red-400">
                 {errors.emailId}
               </p>
             )}
@@ -248,18 +284,16 @@ const ResetPassword = () => {
                 }
               }}
               placeholder="0 0 0 0 0 0"
-              className={`w-full h-10 sm:h-11 px-3.5 rounded-lg bg-[#070b11] border ${
-                errors.otp
+              className={`w-full h-10 sm:h-11 px-3.5 rounded-lg bg-[#070b11] border ${errors.otp
                   ? "border-red-500"
                   : "border-[#273140]"
-              } text-white placeholder:text-gray-600 outline-none focus:border-blue-500 transition text-center text-sm ${
-                otp ? "tracking-[0.3em] font-semibold" : "tracking-normal"
-              }`}
+                } text-white placeholder:text-gray-600 outline-none focus:border-blue-500 transition text-center text-sm ${otp ? "tracking-[0.3em] font-semibold" : "tracking-normal"
+                }`}
               required
             />
 
             {errors.otp && (
-              <p className="mt-1 text-xs text-red-400">
+              <p className="mt-1 text-sm text-red-400">
                 {errors.otp}
               </p>
             )}
@@ -281,11 +315,10 @@ const ResetPassword = () => {
                 }}
                 placeholder="Create a new password"
                 autoComplete="new-password"
-                className={`w-full h-10 sm:h-11 px-3.5 pr-10 rounded-lg bg-[#070b11] border ${
-                  errors.newPassword
+                className={`w-full h-10 sm:h-11 px-3.5 pr-10 rounded-lg bg-[#070b11] border ${errors.newPassword
                     ? "border-red-500"
                     : "border-[#273140]"
-                } text-white placeholder:text-gray-600 outline-none focus:border-blue-500 transition text-sm`}
+                  } text-white placeholder:text-gray-600 outline-none focus:border-blue-500 transition text-sm`}
                 required
               />
 
@@ -305,7 +338,7 @@ const ResetPassword = () => {
             </div>
 
             {errors.newPassword && (
-              <p className="mt-1 text-xs text-red-400">
+              <p className="mt-1 text-sm text-red-400">
                 {errors.newPassword}
               </p>
             )}
@@ -327,11 +360,10 @@ const ResetPassword = () => {
                 }}
                 placeholder="Confirm new password"
                 autoComplete="new-password"
-                className={`w-full h-10 sm:h-11 px-3.5 pr-10 rounded-lg bg-[#070b11] border ${
-                  errors.confirmPassword
+                className={`w-full h-10 sm:h-11 px-3.5 pr-10 rounded-lg bg-[#070b11] border ${errors.confirmPassword
                     ? "border-red-500"
                     : "border-[#273140]"
-                } text-white placeholder:text-gray-600 outline-none focus:border-blue-500 transition text-sm`}
+                  } text-white placeholder:text-gray-600 outline-none focus:border-blue-500 transition text-sm`}
                 required
               />
 
@@ -351,7 +383,7 @@ const ResetPassword = () => {
             </div>
 
             {errors.confirmPassword && (
-              <p className="mt-1 text-xs text-red-400">
+              <p className="mt-1 text-sm text-red-400">
                 {errors.confirmPassword}
               </p>
             )}

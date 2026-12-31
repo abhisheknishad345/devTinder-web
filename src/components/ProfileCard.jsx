@@ -54,7 +54,7 @@ const ProfileCard = ({ newUser }) => {
             text-[16px]
           "
         >
-          {age ? `${age} Year, ${gender || ""}` : "Age not available"}
+          {age ? `${age} Year ${gender || ""}` : "Age not available"}
         </p>
 
         <p

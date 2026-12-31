@@ -144,7 +144,7 @@ const Profile = ({ newUser }) => {
               required
             />
 
-            <label className="label mt-2 text-green-500 text-[15px]">Profile URL:</label>
+            <label className="label mt-2 text-gray-300 text-[15px]">Profile URL:</label>
 
             <input
               type="text"
@@ -156,7 +156,7 @@ const Profile = ({ newUser }) => {
               required
             />
 
-            <label className="label mt-2 text-gray-300 text-[15px]">Skills:</label>
+            <label className="label mt-2 text-gray-300 text-[15px]">Skills: Write skills separate by comma</label>
 
             <textarea
               name="skills"

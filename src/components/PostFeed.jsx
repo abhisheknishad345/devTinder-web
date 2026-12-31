@@ -54,7 +54,7 @@ const PostFeed = () => {
 
                 {posts.length === 0 ? (
 
-                    <p className="text-center text-gray-500">
+                    <p className="text-center text-xl text-gray-200">
                         No posts available.
                     </p>
 
