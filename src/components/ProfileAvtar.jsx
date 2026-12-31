@@ -5,7 +5,7 @@ import { CircleUserRound } from "lucide-react";
 const ProfileAvatar = ({ profileurl, className = "" }) => {
   const [imageError, setImageError] = useState(false);
 
-  // console.log("Profile URL:", profileurl);
+  console.log("Profile URL:", profileurl);
 
 
   useEffect(() => {
@@ -37,7 +37,7 @@ const ProfileAvatar = ({ profileurl, className = "" }) => {
           strokeWidth={0.8}
           className="text-slate-400 size-40"
         />
-      )}
+    )}
     </div>
   );
 };

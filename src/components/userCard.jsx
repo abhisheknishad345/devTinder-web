@@ -20,11 +20,7 @@ const UserCard = ({ newUser }) => {
   // console.log(newUser.profileurl);
 
   const dispatch = useDispatch();
-  const [imageError, setImageError] = useState(false);
-
-useEffect(() => {
-  setImageError(false);
-}, [profileurl]);
+  
 
   const handleFeed = async (status, userId) => {
     try {
